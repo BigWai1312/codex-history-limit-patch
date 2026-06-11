@@ -4,4 +4,8 @@ obj/
 *.suo
 .vs/
 *.zip
+/*.deps.json
+/*.dll
+/*.exe
+/*.runtimeconfig.json
 CodexHistoryLimitPatched/
