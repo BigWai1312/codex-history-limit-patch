@@ -1,5 +1,7 @@
 ﻿# Codex History Limit Patch
 
+[中文说明](./README.zh-CN.md)
+
 A small Windows utility that creates a patched local clone of the Codex desktop app so the native recent conversation list can show more than the default history limit.
 
 This project does not inject a floating panel, does not patch the sidebar DOM at runtime, and does not distribute Codex binaries. It only patches your local copy after you run the tool on your own machine.
