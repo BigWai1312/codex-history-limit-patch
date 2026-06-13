@@ -283,11 +283,59 @@ static string? FindRunningCodexApp()
 
 static string? FindKnownCodexApp()
 {
-    var roots = new[]
+    var appx = FindCodexAppFromAppxPackage();
+    if (appx is not null)
     {
-        @"C:\Program Files\WindowsApps\OpenAI.Codex_26.608.1337.0_x64__2p2nqsd0c76g0\app"
-    };
-    return roots.FirstOrDefault(root => File.Exists(Path.Combine(root, "resources", "app.asar")));
+        return appx;
+    }
+
+    return FindCodexAppFromWindowsApps();
+}
+
+static string? FindCodexAppFromAppxPackage()
+{
+    try
+    {
+        var psi = new ProcessStartInfo
+        {
+            FileName = "powershell.exe",
+            UseShellExecute = false,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true
+        };
+        psi.ArgumentList.Add("-NoProfile");
+        psi.ArgumentList.Add("-Command");
+        psi.ArgumentList.Add("(Get-AppxPackage -Name OpenAI.Codex | Sort-Object Version -Descending | Select-Object -First 1 -ExpandProperty InstallLocation)");
+        using var process = Process.Start(psi);
+        if (process is null) return null;
+        var output = process.StandardOutput.ReadToEnd().Trim();
+        process.WaitForExit(5000);
+        if (string.IsNullOrWhiteSpace(output)) return null;
+        var app = Path.Combine(output, "app");
+        return File.Exists(Path.Combine(app, "resources", "app.asar")) ? app : null;
+    }
+    catch
+    {
+        return null;
+    }
+}
+
+static string? FindCodexAppFromWindowsApps()
+{
+    const string windowsApps = @"C:\Program Files\WindowsApps";
+    try
+    {
+        if (!Directory.Exists(windowsApps)) return null;
+        return Directory.EnumerateDirectories(windowsApps, "OpenAI.Codex_*__2p2nqsd0c76g0", SearchOption.TopDirectoryOnly)
+            .Select(dir => Path.Combine(dir, "app"))
+            .Where(app => File.Exists(Path.Combine(app, "resources", "app.asar")))
+            .OrderByDescending(app => File.GetLastWriteTimeUtc(Path.Combine(app, "resources", "app.asar")))
+            .FirstOrDefault();
+    }
+    catch
+    {
+        return null;
+    }
 }
 
 static void CopyDirectory(string sourceDir, string targetDir)

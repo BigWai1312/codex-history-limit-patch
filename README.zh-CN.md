@@ -22,7 +22,7 @@
 已测试环境：
 
 - Windows 11
-- Microsoft Store 版 Codex 桌面端 `26.608.1337.0`
+- Microsoft Store 版 Codex 桌面端 `26.608.1337.0` 和 `26.609.4994.0`
 - .NET 9 SDK / Runtime 环境
 
 预期适配相近版本的 Codex 桌面端，但前提是前端实现里仍然存在类似结构：
@@ -141,4 +141,4 @@ dotnet build .\src\CodexHistoryLimitPatch\CodexHistoryLimitPatch.csproj -c Relea
 
 本项目不包含、不分发 Codex 应用本体。工具只会在用户自己的电脑上，基于用户已经安装的 Codex 创建本地克隆并进行修改。
 
-请自行承担使用风险。Codex 更新可能导致工具失效；修改本地应用克隆也可能不符合你所在组织的软件使用政策。运行前建议先阅读源码。
+请自行承担使用风险。Codex 更新可能导致工具失效。工具会尝试自动发现更新后的 Store 包路径，但如果前端实现被重构，仍然需要更新工具。修改本地应用克隆也可能不符合你所在组织的软件使用政策。运行前建议先阅读源码。

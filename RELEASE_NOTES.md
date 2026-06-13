@@ -1,4 +1,19 @@
-﻿# v0.1.0
+﻿# v0.1.1
+
+Bug fix release.
+
+## Fixes
+
+- Fixed automatic Codex discovery after Codex Store package updates.
+- Added `Get-AppxPackage OpenAI.Codex` based discovery.
+- Added fallback scanning for multiple `OpenAI.Codex_*` package versions under `WindowsApps`.
+
+## Tested
+
+- Windows 11
+- Codex desktop 26.609.4994.0
+
+# v0.1.0
 
 First public release.
 

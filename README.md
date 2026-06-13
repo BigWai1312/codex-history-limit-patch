@@ -32,7 +32,7 @@ codex-history-limit-patch
 Tested on:
 
 - Windows 11
-- Microsoft Store Codex desktop `26.608.1337.0`
+- Microsoft Store Codex desktop `26.608.1337.0` and `26.609.4994.0`
 - .NET 9 SDK/runtime environment
 
 Expected to work on nearby Codex desktop builds where the frontend still contains:
@@ -127,4 +127,4 @@ This is an unofficial community tool. It is not affiliated with, endorsed by, or
 
 This project does not include or redistribute Codex application files. The tool only operates on a Codex installation already present on the user's own computer and creates a local patched clone for that user.
 
-Use at your own risk. Codex updates may break this tool, and modifying local application files or clones may violate your organization's software policy. Review the source code before running it.
+Use at your own risk. Codex updates may break this tool. The tool now tries to discover updated Store package paths automatically, but frontend implementation changes can still require a new release. Modifying local application files or clones may violate your organization's software policy. Review the source code before running it.
